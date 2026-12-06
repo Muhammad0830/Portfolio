@@ -1,3 +1,39 @@
 {
-    "hello": "до здравствуй мир"
+  "hello": "Здравствуйте",
+  "header": {
+    "home": "Главная",
+    "about": "Обо мне",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "contact": "Контакты"
+  },
+  "hero": {
+    "eyebrow": "Full-stack разработчик",
+    "availability": "Открыт к frontend, backend и full-stack возможностям",
+    "description": "Я создаю надёжные веб- и мобильные продукты на React, Next.js, Node.js и современных backend-технологиях — от идеи до готового решения.",
+    "viewProjects": "Смотреть проекты",
+    "downloadCv": "Скачать резюме",
+    "title": "Современная разработка",
+    "buttonText": "Связаться",
+    "available": "Доступен"
+  },
+  "about": {
+    "section_title": "Обо мне",
+    "about_me_text": "Fullstack-разработчик: фронтенд на JavaScript/TypeScript (React, Next.js, Vue), бэкенд на Node.js/Express и PHP/Laravel, базы данных PostgreSQL и MySQL. Сначала проектирую архитектуру, потом пишу код: мой командный проект noQ — сервис бронирования без очередей, где я руковожу бэкендом — построен на Clean Architecture и DDD. Шестимесячная стажировка в японской компании IB Systems (разработка ПО). JLPT N2, IELTS 6.5. Заканчиваю Japan Digital University (выпуск — март 2027 года). Открыт к позициям frontend-, backend- и fullstack-разработчика.",
+    "see_work_btn": "Посмотреть работы",
+    "download_cv_btn": "Скачать резюме",
+    "experience": "Последний опыт",
+    "education": "Образование",
+    "languages": "Языки"
+  },
+  "skills": { "my_skills": "Навыки и технологии" },
+  "projects": { "title": "Избранные проекты", "seeMore": "Все проекты" },
+  "contact": {
+    "title": "Давайте работать вместе",
+    "description_1": "Есть проект или вакансия?",
+    "description_2": "Выберите удобный способ связи.",
+    "Submit": "Отправить",
+    "type_here": "Расскажите о проекте или позиции..."
+  },
+  "copyright": "© 2026 Мухаммад Абдукаюммов"
 }

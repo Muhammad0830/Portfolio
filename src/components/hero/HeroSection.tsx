@@ -1,214 +1,162 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
-import MenuIcon from "./MenuIcon";
-import { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { motion } from "framer-motion";
 import {
-  faFacebook,
-  faInstagram,
-  faLinkedin,
-  faTelegram,
-} from "@fortawesome/free-brands-svg-icons";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+  ArrowDownRight,
+  ArrowRight,
+  Download,
+  Github,
+  Send,
+  Mail,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const HeroSection = ({
   onVisibilityChange,
 }: {
   onVisibilityChange: (visible: boolean) => void;
 }) => {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    amount: 0.5,
-  });
-
-  useEffect(() => {
-    onVisibilityChange(isInView);
-  }, [isInView, onVisibilityChange]);
-
   const t = useTranslations("hero");
-
-  const onSocialsBtnClick = () => {
-    setOpen(!open);
-  };
-
-  const socials = [
-    {
-      label: "Telegram",
-      href: "https://t.me/muhammad_abduqayumov",
-      icon: (
-        <FontAwesomeIcon icon={faTelegram} className="text-2xl text-primary" />
-      ),
-    },
-    {
-      label: "Twitter",
-      href: "https://twitter.com/muhammad_abduqayumov",
-      icon: (
-        <FontAwesomeIcon icon={faLinkedin} className="text-2xl text-primary" />
-      ),
-    },
-    {
-      label: "Instagram",
-      href: "https://instagram.com/muhammad_abduqayumov",
-      icon: (
-        <FontAwesomeIcon
-          icon={faInstagram}
-          className="text-2xl text-[#E4405F]"
-        />
-      ),
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/muhammad-abduqayumov/",
-      icon: (
-        <FontAwesomeIcon icon={faFacebook} className="text-2xl text-primary" />
-      ),
-    },
-  ];
+  void onVisibilityChange;
 
   return (
-    <motion.div
-      className="min-h-screen py-20 flex justify-center gap-4 w-full"
-      initial={{ opacity: 0, y: 100 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true }}
+    <section
+      id="hero"
+      className="relative flex min-h-[720px] items-center overflow-hidden px-4 pt-28 pb-16 sm:px-6 lg:min-h-screen lg:px-10"
     >
-      {/* text */}
-      <div className="lg:w-[80%] md:w-[90%] w-full text-center justify-self-center flex flex-col items-center justify-center sm:px-0 px-4 max-sm:text-center">
-        <p className="text-primary text-base font-medium">Muhammad A.</p>
-        <h1 className="lg:text-4xl md:text-3xl sm:text-2xl text-xl font-semibold">
-          {t("title")}
-        </h1>
-        <h5 className="text-lg opacity-70 font-light lg:w-4/5">
-          {t("description")}
-        </h5>
+      <div className="hero-grid absolute inset-0 opacity-70" />
+      <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl" />
 
-        <div className="relative mt-3 rounded-full border-foreground border pl-2 pr-1 py-1 flex gap-2">
-          <div className="my-1 sm:ml-1 sm:text-lg text-sm">
-            {t("buttonText")}
-          </div>
-          <button
-            onClick={() => setOpen(!open)}
-            className="flex justify-center items-center sm:hidden h-full aspect-square bg-foreground rounded-full"
-          >
-            <div className="scale-90">
-              <MenuIcon open={open} setOpen={setOpen} />
-            </div>
-          </button>
-          <div className="relative sm:flex hidden">
-            <motion.button
-              onClick={onSocialsBtnClick}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative z-10 aspect-square border border-background rounded-full bg-foreground cursor-pointer flex items-center justify-center"
-            >
-              <MenuIcon open={open} setOpen={setOpen} />
-            </motion.button>
-            <motion.div
-              initial={{ left: 0, scaleY: 0, width: "40px" }}
-              animate={
-                open
-                  ? { left: "-2px", scaleY: 1, width: "200px" }
-                  : { left: "50%", scaleY: 0.9, width: "0px" }
-              }
-              transition={{
-                duration: 0.3,
-                type: "tween",
-                delay: open ? 0 : 0.3,
-              }}
-              className="absolute -top-0.5 h-10 z-0 bg-white rounded-full text-background flex gap-1"
-            >
-              <AnimatePresence>
-                {open &&
-                  socials.map(({ href, icon }, index) => (
-                    <motion.a
-                      href={href}
-                      key={index}
-                      initial={{
-                        x: "calc(0% + 6px)",
-                        opacity: 0,
-                        scale: 0,
-                      }}
-                      animate={{
-                        x: "calc(100% + 6px)",
-                        opacity: 1,
-                        scale: 1,
-                        transition: { delay: index * 0.1 },
-                      }}
-                      exit={{
-                        x: "calc(50% + 6px)",
-                        opacity: 1,
-                        scale: 0,
-                        transition: {
-                          delay: (socials.length - index) * 0.1,
-                          duration: 0.1,
-                          type: "spring",
-                        },
-                      }}
-                      transition={{ duration: 0.3, type: "tween" }}
-                      className="bg-white border translate-y-0.5 w-9 h-9 flex items-center justify-center rounded-full"
-                    >
-                      {icon}
-                    </motion.a>
-                  ))}
-              </AnimatePresence>
-            </motion.div>
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          className="max-w-3xl"
+        >
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            {t("availability")}
           </div>
 
-          {/* mobile socials menu */}
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.2, delay: 0.3 } }}
-                className="translate-y-3 absolute top-full flex sm:hidden -left-full -right-full gap-2 justify-center place-self-center"
-              >
-                {socials.map(({ href, icon }, index) => (
-                  <motion.a
-                    href={href}
-                    key={index}
-                    initial={{
-                      opacity: 0,
-                      scale: 0,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      transition: { delay: index * 0.07 },
-                    }}
-                    exit={{
-                      opacity: 0,
-                      scale: 0,
-                      transition: {
-                        delay: (socials.length - index) * 0.1,
-                        duration: 0.1,
-                      },
-                    }}
-                    transition={{ duration: 0.3, type: "tween" }}
-                    className="bg-white border w-9! h-9! flex items-center justify-center rounded-full"
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+            {t("eyebrow")}
+          </p>
+          <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
+            Muhammad <span className="text-primary">Abduqayumov</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
+            {t("description")}
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
+            >
+              {t("viewProjects")}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/cv/Muhammad-Abduqayumov-HH-Resume.pdf"
+              download
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-5 font-semibold transition hover:border-primary/50 hover:bg-primary/5"
+            >
+              <Download className="h-4 w-4" />
+              {t("downloadCv")}
+            </a>
+          </div>
+
+          <div className="mt-9 flex items-center gap-3">
+            <a
+              aria-label="GitHub"
+              href="https://github.com/muhammad0830"
+              target="_blank"
+              rel="noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card transition hover:border-primary hover:text-primary"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+            <a
+              aria-label="Telegram"
+              href="https://t.me/unknown_is_me"
+              target="_blank"
+              rel="noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card transition hover:border-primary hover:text-primary"
+            >
+              <Send className="h-4 w-4" />
+            </a>
+            <a
+              aria-label="Email"
+              href="mailto:abduqayumovm1@gmail.com"
+              className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card transition hover:border-primary hover:text-primary"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.12 }}
+          className="relative"
+        >
+          <div className="glass-card rounded-[28px] border border-border p-3 shadow-2xl shadow-slate-950/10">
+            <div className="rounded-[21px] border border-border bg-card p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-border pb-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Developer profile
+                  </p>
+                  <p className="mt-1 font-semibold">Muhammad.dev</p>
+                </div>
+                <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  {t("available")}
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {(
+                  [
+                    ["01", "Frontend", "React · Next.js · Vue"],
+                    ["02", "Backend", "Node.js · Express · Laravel"],
+                    ["03", "Database", "PostgreSQL · MySQL · Prisma"],
+                    ["04", "Mobile", "React Native · Expo"],
+                  ] as const
+                ).map(([number, title, detail]) => (
+                  <div
+                    key={number}
+                    className="group flex items-center gap-4 rounded-2xl border border-border/80 p-4 transition hover:border-primary/40 hover:bg-primary/[0.035]"
                   >
-                    {icon}
-                  </motion.a>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                      {number}
+                    </span>
+                    <div>
+                      <p className="font-semibold">{title}</p>
+                      <p className="mt-0.5 text-sm text-muted-foreground">
+                        {detail}
+                      </p>
+                    </div>
+                    <ArrowDownRight className="ml-auto h-4 w-4 text-muted-foreground transition group-hover:text-primary" />
+                  </div>
                 ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
+              </div>
+            </div>
+          </div>
 
-      {/* image / video / 3d-object */}
-      {/* <div
-        ref={ref}
-        className="sm:flex hidden items-center justify-center flex-1 bg-transparent"
-      >
-        Image
-      </div> */}
-    </motion.div>
+          <div className="absolute -bottom-5 -left-4 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl sm:-left-8">
+            <p className="text-xs text-muted-foreground">Latest experience</p>
+            <p className="mt-1 text-sm font-semibold">
+              Japanese software internship
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 

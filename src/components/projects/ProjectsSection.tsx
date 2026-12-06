@@ -1,40 +1,37 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import SectionTitle from "../SectionTitle";
 import projects from "@/data/projects";
 import ProjectCard from "./ProjectCard";
-import SeeMoreCard from "./SeeMoreCard";
-import Link from "next/link";
 import { motion } from "framer-motion";
 
 const ProjectsSection = () => {
   const t = useTranslations("projects");
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 100 }}
+    <motion.section
+      id="projects"
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true }}
-      className="space-y-10 py-20 min-h-screen flex flex-col justify-center"
+      transition={{ duration: 0.65 }}
+      viewport={{ once: true, amount: 0.12 }}
+      className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10"
     >
-      <SectionTitle>{t("title")}</SectionTitle>
-
-      <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 md:gap-4 sm:gap-3 gap-2 max-w-[400px] sm:max-w-[800px] mx-auto lg:max-w-[1400px]">
-        {projects?.map((project, index) =>
-          index < 5 ? <ProjectCard key={index} project={project} /> : null
-        )}
-        <div className="flex justify-center">
-          <SeeMoreCard projects={projects} />
-          <Link
-            href={"/projects"}
-            className="sm:hidden flex px-4 py-2 rounded-md bg-primary/10 border border-primary cursor-pointer mt-4"
-          >
-            {t("seeMore")}
-          </Link>
-        </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <SectionTitle className="sm:text-left">{t("title")}</SectionTitle>
+        <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
+          A selection of web, mobile and enterprise projects built across
+          frontend, backend and mobile development.
+        </p>
       </div>
-    </motion.div>
+
+      <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {projects.slice(0, 6).map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
+      </div>
+    </motion.section>
   );
 };
 

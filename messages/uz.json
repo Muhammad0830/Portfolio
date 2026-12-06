@@ -1,3 +1,39 @@
 {
-    "hello": "Salom dunyo"
+  "hello": "Salom",
+  "header": {
+    "home": "Bosh sahifa",
+    "about": "Men haqimda",
+    "skills": "Ko'nikmalar",
+    "projects": "Loyihalar",
+    "contact": "Bog'lanish"
+  },
+  "hero": {
+    "eyebrow": "Full-stack dasturchi",
+    "availability": "Frontend, backend va full-stack lavozimlariga ochiqman",
+    "description": "React, Next.js, Node.js va zamonaviy backend arxitekturalari yordamida ishonchli web va mobil mahsulotlar yarataman — g'oyadan tayyor yechimga qadar.",
+    "viewProjects": "Loyihalarni ko'rish",
+    "downloadCv": "CV yuklab olish",
+    "title": "Zamonaviy full-stack dasturlash",
+    "buttonText": "Bog'lanish",
+    "available": "Mavjud"
+  },
+  "about": {
+    "section_title": "Men haqimda",
+    "about_me_text": "Full-stack dasturchiman: JavaScript/TypeScript (React, Next.js, Vue) orqali frontend, Node.js/Express va PHP/Laravel orqali backend, PostgreSQL va MySQL ma'lumotlar bazalarida ishlayman. Backendni men boshqaradigan noQ — bron qilish va navbatni yo'qotish xizmati — jamoaviy loyiham Clean Architecture va DDD asosida qurilgan. Yaponiyaning IB Systems kompaniyasida olti oylik amaliyot (dasturiy ta'minot ishlab chiqish). JLPT N2, IELTS 6.5. Japan Digital University'da o'qishni yakunlamoqdaman (bitirish — 2027-yil mart). Frontend, backend va full-stack dasturchi lavozimlariga ochiqman.",
+    "see_work_btn": "Ishlarni ko'rish",
+    "download_cv_btn": "CV yuklab olish",
+    "experience": "So'nggi tajriba",
+    "education": "Ta'lim",
+    "languages": "Tillar"
+  },
+  "skills": { "my_skills": "Ko'nikmalar va texnologiyalar" },
+  "projects": { "title": "Tanlangan loyihalar", "seeMore": "Barcha loyihalar" },
+  "contact": {
+    "title": "Birgalikda ishlaymiz",
+    "description_1": "Loyiha yoki ish imkoniyati bormi?",
+    "description_2": "Bog'lanish uchun qulay usulni tanlang.",
+    "Submit": "Xabar yuborish",
+    "type_here": "Loyiha yoki lavozim haqida yozing..."
+  },
+  "copyright": "© 2026 Muhammad Abduqayumov"
 }

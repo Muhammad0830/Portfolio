@@ -1,51 +1,54 @@
 {
-    "hello": "Hello world",
-    "header": {
-        "home": "Home",
-        "about": "About",
-        "projects": "Projects",
-        "contact": "Contact"
-    },
-    "hero": {
-        "title": "Modern Frontend Development with Full-Stack Capability",
-        "description": "Focused on building modern, fast, and intuitive frontends — with solid backend and mobile app experience.",
-        "buttonText": "Happy to chat on"
-    },
-    "about": {
-        "section_title": "About Me",
-        "about_me_text": "Hi, I'm Muhammad Abduqayumov — Full-Stack Developer with a strong focus on frontend development.",
-        "see_work_btn": "See my work",
-        "download_cv_btn": "Download CV",
-        "projects": "Projects",
-        "yearsExp": "Years Exp",
-        "remote": "Remote",
-        "available": "Available",
-        "what_i_do": "What I do"
-    },
-    "skills": {
-        "my_skills": "My Skills",
-        "all": "All",
-        "more": "More",
-        "Filters": "Filters",
-        "no_skills_found": "No skills found",
-        "try_changing_filters": "Try changing filters",
-        "reset": "RESET"
-    },
-    "projects": {
-        "title": "Selected Projects",
-        "seeMore": "See More"
-    },
-    "contact": {
-        "title": "Contact",
-        "description_1": "Got a project in mind? Let's talk about it.",
-        "description_2": "Use these methods to get in touch with me.",
-        "Email": "Email",
-        "PhoneNumber": "Phone Number",
-        "Submit": "Submit",
-        "WriteHere": "Write your words here",
-        "type_here": "type here..."
-    },
-    "lets_make_it_happen": "Let’s make your ideas happen!",
-    "copyright": "© 2025 Muhammad Abdukayumov",
-    "built_with": "— Built with ❤️ using Next.js & Tailwind CSS"
+  "hello": "Hello",
+  "header": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Full-stack developer",
+    "availability": "Open to full-stack, frontend and backend roles",
+    "description": "I design and build reliable web and mobile products with React, Next.js, Node.js and modern backend architecture — from first idea to production-ready implementation.",
+    "viewProjects": "View projects",
+    "downloadCv": "Download CV",
+    "title": "Modern full-stack development",
+    "buttonText": "Let's connect",
+    "available": "Available"
+  },
+  "about": {
+    "section_title": "About Me",
+    "about_me_text": "Fullstack developer: frontend in JavaScript/TypeScript (React, Next.js, Vue), backend in Node.js/Express and PHP/Laravel, databases PostgreSQL and MySQL. I design the architecture first, then write the code. My team project noQ — a booking and queue-free service where I lead the backend — is built with Clean Architecture and DDD. Six-month internship at the Japanese software company IB Systems. JLPT N2, IELTS 6.5. Completing my studies at Japan Digital University (graduation — March 2027). Open to frontend, backend and full-stack developer positions.",
+    "see_work_btn": "Explore my work",
+    "download_cv_btn": "Download CV",
+    "experience": "Latest experience",
+    "education": "Education",
+    "languages": "Languages",
+    "projects": "Projects",
+    "yearsExp": "Experience",
+    "remote": "Tashkent",
+    "available": "Available",
+    "what_i_do": "What I do"
+  },
+  "skills": {
+    "my_skills": "Skills & Expertise"
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "seeMore": "View all projects"
+  },
+  "contact": {
+    "title": "Let's Work Together",
+    "description_1": "Have a project or opportunity?",
+    "description_2": "Choose a channel below to get in touch.",
+    "Email": "Email",
+    "PhoneNumber": "Phone Number",
+    "Submit": "Send message",
+    "WriteHere": "Write your message",
+    "type_here": "Tell me about your project or role..."
+  },
+  "lets_make_it_happen": "Let’s build something useful.",
+  "copyright": "© 2026 Muhammad Abduqayumov",
+  "built_with": "Built with Next.js & Tailwind CSS"
 }

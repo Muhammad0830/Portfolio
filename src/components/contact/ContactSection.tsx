@@ -1,66 +1,80 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import SectionTitle from "../SectionTitle";
 import { motion } from "framer-motion";
+import { Mail, Send, Phone } from "lucide-react";
 
 const ContactSection = () => {
   const t = useTranslations("contact");
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 100 }}
+    <motion.section
+      id="contact"
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true }}
-      className="space-y-4 py-20 min-h-screen flex flex-col justify-center"
+      transition={{ duration: 0.65 }}
+      viewport={{ once: true, amount: 0.15 }}
+      className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10"
     >
       <SectionTitle>{t("title")}</SectionTitle>
 
-      <div className="flex items-center flex-col gap-1 sm:text-lg text-center">
-        <p>{t("description_1")}</p>
-        <p>{t("description_2")}</p>
-      </div>
+      <div className="mt-12 overflow-hidden rounded-[28px] border border-border bg-card">
+        <div className="p-6 sm:p-8">
+          <p className="text-2xl font-semibold">{t("description_1")}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            {t("description_2")}
+          </p>
 
-      <div className="sm:w-[80vw] sm:max-w-[800px] sm:min-w-[550px] min-[400px]:max-w-[400px] mx-auto md:space-y-5 sm:space-y-4 space-y-3">
-        <div className="w-full flex sm:flex-row flex-col items-center md:gap-4 sm:gap-3 gap-2">
-          {/* by email */}
-          <div className="flex-1 w-full border border-primary rounded-lg bg-primary/5 flex flex-col gap-1 p-3">
-            <h3 className="md:text-xl sm:text-lg text-base text-primary font-semibold">
-              {t("Email")}
-            </h3>
-            <p>abduqayumovm1@gmail.com</p>
+          <div className="mt-8 grid gap-3 md:grid-cols-3">
+            <a
+              href="mailto:abduqayumovm1@gmail.com"
+              className="flex items-center gap-3 rounded-xl border border-border p-4 transition hover:border-primary/40"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                <Mail className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs text-muted-foreground">Email</p>
+                <p className="mt-1 text-sm font-semibold">
+                  abduqayumovm1@gmail.com
+                </p>
+              </div>
+            </a>
+            <a
+              href="tel:+998944101551"
+              className="flex items-center gap-3 rounded-xl border border-border p-4 transition hover:border-primary/40"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                <Phone className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs text-muted-foreground">Phone</p>
+                <p className="mt-1 text-sm font-semibold">+998 94 410 15 51</p>
+              </div>
+            </a>
+            <a
+              href="https://t.me/unknown_is_me"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-border p-4 transition hover:border-primary/40"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                <Send className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-xs text-muted-foreground">Telegram</p>
+                <p className="mt-1 text-sm font-semibold">@unknown_is_me</p>
+              </div>
+            </a>
           </div>
 
-          {/* by phone number */}
-          <div className="flex-1 w-full border border-primary rounded-lg bg-primary/5 flex flex-col gap-1 p-3">
-            <h3 className="md:text-xl sm:text-lg text-base text-primary font-semibold">
-              {t("PhoneNumber")}
-            </h3>
-            <p>+998944101551</p>
-          </div>
+          {/* Contact form temporarily disabled until email delivery is configured:
+          <form ...>Name, Email, Message and Submit</form>
+          */}
         </div>
-
-        {/* writing here */}
-        <div className="border border-primary rounded-lg bg-primary/5 flex flex-col gap-3 p-3">
-          <div className="flex items-center gap-2 justify-between">
-            <h3 className="md:text-xl sm:text-lg text-base text-primary font-semibold">
-              {t("WriteHere")}
-            </h3>
-            <button className="cursor-pointer px-6 py-1.5 rounded-full bg-primary text-white font-semibold">
-              {t("Submit")}
-            </button>
-          </div>
-          <textarea
-            name="message"
-            id="message"
-            cols={50}
-            rows={10}
-            placeholder={t("type_here")}
-            className="w-full min-h-[200px] p-3 rounded-md border border-primary placeholder:text-primary/60 bg-linear-90 from-primary/0 to-primary/10"
-          />
-        </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 };
 

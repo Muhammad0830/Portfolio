@@ -1,64 +1,60 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import LangChangeButton from "./LangChangeButton";
 import ThemeSwitchButton from "./ThemeSwitchButton";
 import MenuButton from "./Menu";
 import { useTranslations } from "next-intl";
 
-interface navLinksProps {
+interface NavLinkProps {
   name: string;
   href: string;
 }
 
 const Header = () => {
   const t = useTranslations("header");
-
-  const navLinks: navLinksProps[] = [
-    { name: t("home"), href: "/" },
-    { name: t("about"), href: "/about" },
-    { name: t("projects"), href: "/projects" },
-    { name: t("contact"), href: "/contact" },
+  const navLinks: NavLinkProps[] = [
+    { name: t("home"), href: "#hero" },
+    { name: t("about"), href: "#about" },
+    { name: t("skills"), href: "#skills" },
+    { name: t("projects"), href: "#projects" },
+    { name: t("contact"), href: "#contact" },
   ];
 
   return (
-    <div className="absolute top-0 inset-x-0 z-999 w-full md:px-10 sm:px-6 px-4 py-4 flex gap-2 items-center justify-between">
-      {/* logo */}
-      <div className="flex items-center gap-2">
-        <div className="rounded-lg bg-primary p-2 w-10 h-10 flex justify-center items-center text-white">
-          <span className="translate-x-px">MD</span>
-        </div>
-        <div className="flex flex-col items-start justify-center md:gap-0 gap-1">
-          <p className="md:text-lg/5 text-base/4 font-semibold">MuhammadDev</p>
-          <p className="md:text-sm/4 text-xs/3 font-normal opacity-70">
-            Frontend/Backend
-          </p>
-        </div>
-      </div>
-
-      {/* nav Links */}
-      <div className="lg:absolute lg:left-1/2 lg:translate-x-[-50%] gap-4 items-center sm:flex hidden">
-        {navLinks.map((link, index) => (
-          <div key={index} className="flex gap-4 items-center">
-            {index !== 0 && (
-              <div className="md:flex hidden w-1 h-1 bg-foreground rounded-full" />
-            )}
-            <Link href={link.href} className="lg:text-base text-sm">
-              {link.name}
-            </Link>
+    <header className="fixed inset-x-0 top-0 z-100 px-4 py-3 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-border/80 bg-card/85 px-3 shadow-sm backdrop-blur-xl sm:px-4">
+        <a href="#hero" className="flex items-center gap-3">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20">
+            MA
           </div>
-        ))}
-      </div>
+          <div className="hidden sm:block">
+            <p className="text-sm font-semibold leading-none">Muhammad A.</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Full-stack developer
+            </p>
+          </div>
+        </a>
 
-      {/* lang change and theme change buttons */}
-      <div className="sm:flex hidden items-center gap-2">
-        <LangChangeButton />
-        <ThemeSwitchButton />
-      </div>
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-xl border border-border/60 bg-background/70 p-1 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition hover:bg-primary/5 hover:text-foreground"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
 
-      {/* menu button for mobile */}
-      <MenuButton navLinks={navLinks} />
-    </div>
+        <div className="hidden items-center gap-2 md:flex">
+          <LangChangeButton />
+          <ThemeSwitchButton />
+        </div>
+
+        <MenuButton navLinks={navLinks} />
+      </div>
+    </header>
   );
 };
 

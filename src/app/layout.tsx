@@ -11,8 +11,9 @@ export const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "MuhammadDev portfolio",
-  description: "Built to tell about myself and my projects",
+  title: "Muhammad Abduqayumov — Full-stack Developer",
+  description:
+    "Portfolio of Muhammad Abduqayumov, full-stack developer focused on React, Next.js, Node.js and modern web applications.",
 };
 
 export default async function RootLayout({

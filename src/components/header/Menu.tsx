@@ -2,7 +2,6 @@
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
 import LangChangeButton from "./LangChangeButton";
 import ThemeSwitchButton from "./ThemeSwitchButton";
 
@@ -15,45 +14,44 @@ const MenuButton = ({ navLinks }: { navLinks: navLinksProps[] }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative sm:hidden flex">
+    <div className="relative flex sm:hidden">
       <motion.button
         onClick={() => setOpen(true)}
         initial={{ scale: 1 }}
         whileTap={{ scale: 0.9 }}
-        className="cursor-pointer border border-foreground/20 p-1 rounded-sm"
+        className="cursor-pointer rounded-sm border border-foreground/20 p-1"
       >
-        <Menu className="w-5 h-5" />
+        <Menu className="h-5 w-5" />
       </motion.button>
 
       <motion.div
         initial={{ x: "100%", opacity: 0 }}
         animate={open ? { x: 0, opacity: 1 } : { x: "100%", opacity: 0 }}
         transition={{ duration: 0.3, type: "tween" }}
-        className="p-2 flex flex-col gap-2 justify-center items-center fixed inset-0 bg-background/10 backdrop-blur-md z-999 rounded-sm border border-foreground/20 shadow-lg"
+        className="fixed inset-0 z-999 flex flex-col items-center justify-center gap-2 rounded-sm border border-foreground/20 bg-background/10 p-2 shadow-lg backdrop-blur-md"
       >
-        <div className="absolute top-5 right-5 flex flex-col gap-2">
+        <div className="absolute right-5 top-5 flex flex-col gap-2">
           <motion.button
             initial={{ scale: 1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setOpen(false)}
-            className="cursor-pointer p-1.5 rounded-md border border-red-600 text-red-600"
+            className="cursor-pointer rounded-md border border-red-600 p-1.5 text-red-600"
           >
-            <X className="w-6 h-6" />
+            <X className="h-6 w-6" />
           </motion.button>
-
-          <ThemeSwitchButton className="bg-foreground/10 border-foreground/20" />
+          <ThemeSwitchButton className="border-foreground/20 bg-foreground/10" />
           <LangChangeButton
-            className="bg-foreground/10 border-foreground/20"
+            className="border-foreground/20 bg-foreground/10"
             transformOrigin="top-right"
             right
           />
         </div>
 
-        <div className="flex flex-col gap-2 items-center text-2xl">
-          {navLinks?.map(({ name, href }, index) => (
-            <Link key={index} href={href}>
+        <div className="flex flex-col items-center gap-2 text-2xl">
+          {navLinks.map(({ name, href }) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>
               {name}
-            </Link>
+            </a>
           ))}
         </div>
       </motion.div>
